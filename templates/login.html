@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Login · Flask Auth Sample{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block header %}{% endblock %}
+{% block shell %}
+{% block content %}
+  <div class="auth-wrap container py-5">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mb-3">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} mb-2" role="alert">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="auth-card shadow-lg">
+      <div class="row g-0">
+        <div class="col-12 col-lg-6 p-4 p-md-5">
+          <div class="text-center mb-4">
+            <h1 class="auth-title mb-2">Sign In</h1>
+            <div class="auth-social d-flex justify-content-center gap-2">
+              <span class="auth-icon">f</span>
+              <span class="auth-icon">G</span>
+              <span class="auth-icon">in</span>
+            </div>
+            <div class="text-muted small mt-3">Or use your account</div>
+          </div>
+
+          <form method="post" class="vstack gap-3">
+            <div>
+              <input
+                class="form-control auth-input"
+                name="email"
+                type="email"
+                placeholder="Email Address"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div>
+              <input
+                class="form-control auth-input"
+                name="password"
+                type="password"
+                placeholder="Password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <a class="link small" href="#" tabindex="-1" aria-disabled="true">Forgot your password?</a>
+            </div>
+
+            <button class="btn auth-btn w-100" type="submit">Sign In</button>
+          </form>
+
+          <div class="text-center mt-4 small text-muted">
+            Don’t have an account?
+            <a class="link" href="{{ url_for('routes.register') }}">Sign Up</a>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 auth-aside">
+          <div class="auth-aside-inner">
+            <h2 class="mb-2">Hey There!</h2>
+            <p class="mb-4">
+              Create your account now and step into an amazing new journey.
+            </p>
+            <a class="btn auth-btn-outline" href="{{ url_for('routes.register') }}">Sign Up</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+{% endblock %}
+

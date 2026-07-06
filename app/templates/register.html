@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Register · Flask Auth Sample{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block header %}{% endblock %}
+{% block shell %}
+{% block content %}
+  <div class="auth-wrap container py-5">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mb-3">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} mb-2" role="alert">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="auth-card shadow-lg">
+      <div class="row g-0">
+        <div class="col-12 col-lg-6 order-2 order-lg-1 auth-aside">
+          <div class="auth-aside-inner">
+            <h2 class="mb-2">Welcome Back!</h2>
+            <p class="mb-4">
+              Already have an account? Log in and continue your journey.
+            </p>
+            <a class="btn auth-btn-outline" href="{{ url_for('routes.login') }}">Sign In</a>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 order-1 order-lg-2 p-4 p-md-5">
+          <div class="text-center mb-4">
+            <h1 class="auth-title mb-2">Sign Up</h1>
+            <div class="text-muted small mt-2">Create your account</div>
+          </div>
+
+          <form method="post" class="vstack gap-3">
+            <div>
+              <input
+                class="form-control auth-input"
+                name="username"
+                type="text"
+                placeholder="Username"
+                autocomplete="username"
+                required
+              />
+            </div>
+
+            <div>
+              <input
+                class="form-control auth-input"
+                name="email"
+                type="email"
+                placeholder="Email Address"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div>
+              <input
+                class="form-control auth-input"
+                name="password"
+                type="password"
+                placeholder="Password"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+
+            <button class="btn auth-btn w-100" type="submit">Create account</button>
+          </form>
+
+          <div class="text-center mt-4 small text-muted">
+            Already have an account?
+            <a class="link" href="{{ url_for('routes.login') }}">Sign In</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+{% endblock %}
+

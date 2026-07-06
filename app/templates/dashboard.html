@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Flask Auth Sample{% endblock %}
+{% block content %}
+  <div class="card">
+    <h1>Dashboard</h1>
+    <p class="muted">You are logged in as <strong>{{ username }}</strong>.</p>
+
+    <form method="post" action="{{ url_for('routes.logout') }}" class="inline">
+      <button class="btn btn-secondary" type="submit">Logout</button>
+    </form>
+  </div>
+{% endblock %}
+
